@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>CRAZY KENO — Lola Don Yola</title>
+<meta name="description" content="Play the Lola Don Yola numerology Keno and stream "Crazy" feat. Rasheed">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="favicon.png" sizes="32x32">
+<meta property="og:title" content="CRAZY KENO — Lola Don Yola">
+<meta property="og:description" content="Play the Lola Don Yola numerology Keno and stream "Crazy" feat. Rasheed">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://brittneymichelleherrera.github.io/crazy-keno/">
+<meta property="og:image" content="https://brittneymichelleherrera.github.io/crazy-keno/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://brittneymichelleherrera.github.io/crazy-keno/share.jpg">
+<style>
+  :root {
+    --pink: #ff2d95;
+    --gold: #ffd700;
+    --bg: #050505;
+    --card: #111;
+    --text: #f5f5f5;
+    --muted: #aaa;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    background: #050505 url('crazy-bg.jpg') center/cover no-repeat fixed;
+    color: var(--text);
+    min-height: 100vh;
+  }
+  h1 { 
+    font-family: "Brush Script MT", "Segoe Script", "Lucida Handwriting", "Apple Chancery", "Snell Roundhand", "Comic Sans MS", cursive, sans-serif;
+    color: var(--pink); 
+    letter-spacing: 3px; 
+    font-size: 2.4rem; 
+    font-weight: 400; 
+    margin: 8px 0; 
+    text-shadow: 0 0 14px rgba(255,45,149,0.7);
+  }
+  #bg-video {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -1;
+    opacity: 0.4;
+    pointer-events: none;
+  }
+  .screen { display: none; min-height: 100vh; padding: 12px; position: relative; z-index: 1; }
+  .screen.active { display: block; }
+  .container { max-width: 640px; margin: 0 auto; text-align: center; }
+  h1 { 
+    font-family: "Brush Script MT", "Segoe Script", "Lucida Handwriting", "Apple Chancery", "Snell Roundhand", "Comic Sans MS", cursive, sans-serif;
+    color: var(--pink); 
+    letter-spacing: 3px; 
+    font-size: 2.4rem; 
+    font-weight: 400; 
+    margin: 8px 0; 
+    text-shadow: 0 0 14px rgba(255,45,149,0.7);
+  }
+  .gold { color: var(--gold); }
+  .panel { background: rgba(17,17,17,0.85); border: 1px solid #222; border-radius: 16px; padding: 16px; margin: 12px 0; backdrop-filter: blur(4px); }
+  button {
+    background: linear-gradient(135deg, var(--pink), #9d1c5a);
+    color: #fff; border: none; padding: 14px 18px; border-radius: 12px;
+    font-weight: 700; cursor: pointer; width: 100%; margin-top: 8px; font-size: 1rem;
+  }
+  button.secondary { background: transparent; border: 1px solid var(--gold); color: var(--gold); }
+  input, select { width: 100%; padding: 12px; margin: 6px 0; background: #1a1a1a; border: 1px solid #333; border-radius: 8px; color: #fff; font-size: 1rem; }
+  .grid { display: grid; grid-template-columns: repeat(10, 1fr); gap: 4px; }
+  .num {
+    aspect-ratio: 1; display: flex; align-items: center; justify-content: center;
+    background: #161616; border: 1px solid #2a2a2a; border-radius: 6px; font-weight: 600; cursor: pointer; font-size: 0.75rem;
+  }
+  .num.destiny { border-color: var(--gold); }
+  .num.name { border-color: #c084fc; }
+  .num.selected { background: var(--pink); color: #fff; }
+  .num.drawn { background: #2563eb; }
+  .num.match { background: #4ade80; color: #000; font-weight: 800; }
+  .stats { display: flex; justify-content: space-between; margin: 6px 0; font-size: 0.95rem; }
+  .disclaimer { font-size: 0.7rem; color: var(--muted); text-align: center; margin-top: 16px; line-height: 1.4; }
+  .member-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+  .align-center { text-align: center; }
+
+  .align-center { text-align: center; }
+
+  @media (max-width: 480px) {
+    h1 { font-size: 1.8rem; letter-spacing: 2px; }
+    .container { padding: 0 8px; }
+    .panel { padding: 12px; margin: 8px 0; }
+    button { padding: 12px 14px; font-size: 0.95rem; }
+    .grid { gap: 3px; }
+    .num { font-size: 0.7rem; }
+    .stats { font-size: 0.85rem; }
+  }
+</style>
+</head>
+<body>
+<audio id="crazyAudio" preload="auto" src="crazy-song.mp3" playsinline></audio>
+
+<div class="screen active" id="landing">
+  <div class="container" style="padding-top:24px;">
+    <h1 style="margin-bottom:4px;">CRAZY KENO</h1>
+    <p class="gold" style="font-size:1.05rem; letter-spacing:2px; margin-bottom:18px;">LOLA DON YOLA</p>
+    <div class="panel align-center" style="margin-bottom:16px;">
+      <p style="font-size:1.05rem; margin-bottom:6px;">Artist-owned numerology Keno</p>
+      <p style="color:var(--muted); font-size:0.8rem;">Members only • Sweepstakes demo • Destiny numbers</p>
+      <div style="display:flex; flex-direction:column; gap:8px; margin-top:14px;">
+        <button onclick="showScreen('login')">Enter Members</button>
+        <button class="secondary" onclick="showScreen('pitch')">Platform Pitch</button>
+      </div>
+    </div>
+    <div class="panel align-center">
+      <p style="margin-bottom:4px; font-weight:600;">Stream “Crazy”</p>
+      <p style="color:var(--pink); font-size:0.85rem; margin-bottom:10px;">Lola x Sheedy</p>
+      <iframe style="border-radius:12px; width:100%; height:152px;" src="https://open.spotify.com/embed/artist/4awk0gU0nGKTJzaYyUPsAP?utm_source=generator" frameborder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+      <a href="https://open.spotify.com/artist/4awk0gU0nGKTJzaYyUPsAP" target="_blank" style="display:inline-block; margin-top:10px; color:var(--gold); text-decoration:none; font-weight:600; font-size:0.9rem;">Open on Spotify</a>
+    </div>
+  </div>
+</div>
+
+<div class="screen" id="login">
+  <div class="container">
+    <h1>Members</h1>
+    <div class="panel">
+      <input type="text" id="user" placeholder="Username">
+      <input type="password" id="pass" placeholder="Password">
+      <div id="loginErr" style="color:#f87171; min-height:18px;"></div>
+      <button onclick="login()">Enter / Create Account</button>
+      <p style="color:var(--muted); font-size:0.75rem; margin-top:8px;">Passwords hashed with PBKDF2. First visit creates account.</p>
+    </div>
+  </div>
+</div>
+
+<div class="screen" id="kyc">
+  <div class="container">
+    <div class="member-bar">
+      <span class="gold" id="kycWelcome"></span>
+      <button class="secondary" style="width:auto;" onclick="logout()">Logout</button>
+    </div>
+    <h1>Verification</h1>
+    <div class="panel">
+      <input type="text" id="fullName" placeholder="Full Legal Name">
+      <input type="date" id="dob">
+      <select id="ageConfirm">
+        <option value="">Age Confirmation</option>
+        <option value="yes">I am 18+ (or 21+ where required)</option>
+      </select>
+      <div id="kycErr" style="color:#f87171; min-height:18px;"></div>
+      <button onclick="submitKYC()">Continue</button>
+    </div>
+  </div>
+</div>
+
+<div class="screen" id="setup">
+  <div class="container">
+    <div class="member-bar">
+      <span class="gold" id="setupWelcome"></span>
+      <button class="secondary" style="width:auto;" onclick="logout()">Logout</button>
+    </div>
+    <h1>Destiny</h1>
+    <div class="panel">
+      <select id="mapping">
+        <option value="chaldean">Chaldean</option>
+        <option value="pythagorean">Pythagorean</option>
+        <option value="both">Both</option>
+      </select>
+      <input type="time" id="birthTime">
+      <button onclick="calcDestiny()">Calculate Destiny Numbers</button>
+    </div>
+    <div class="panel" id="destinyOut" style="display:none;">
+      <div class="stats"><span>Life Path</span> <strong class="gold" id="lp"></strong></div>
+      <div class="stats"><span>Name Number</span> <strong style="color:#c084fc;" id="nn"></strong></div>
+      <div class="stats"><span>Destiny Hits</span> <strong id="dn"></strong></div>
+      <button onclick="startGame()">Play CRAZY KENO</button>
+    </div>
+  </div>
+</div>
+
+<div class="screen" id="game">
+  <div class="container">
+    <div class="member-bar">
+      <span class="gold" id="gameWelcome"></span>
+      <div>
+        <span>Balance: <strong id="balance">$100.00</strong></span>
+        <button class="secondary" style="width:auto; margin-left:8px;" onclick="logout()">Logout</button>
+      </div>
+    </div>
+    <h1>CRAZY KENO</h1>
+    <div class="panel" id="audioStatus">Music ready — highlight on draw</div>
+    <div class="panel">
+      <div class="stats"><span>Selected</span> <strong id="selCount">0 / 10</strong></div>
+      <div class="stats"><span>Destiny Matches</span> <strong id="destMatch">–</strong></div>
+      <div class="stats"><span>Payout</span> <strong id="payout">–</strong></div>
+    </div>
+    <div class="panel"><div class="grid" id="grid"></div></div>
+    <div class="panel" id="result">Select numbers (gold = destiny, purple = name)</div>
+    <button id="drawBtn" disabled onclick="draw()">Draw Numbers</button>
+    <button class="secondary" onclick="quickPick()">Quick Pick</button>
+    <p class="disclaimer">
+      SWEEPSTAKES DEMO ONLY. No purchase necessary. Void where prohibited. Must be 18+ (21+ where required).<br>
+      For entertainment and platform pitch purposes only. Music: “Crazy” by Lola x Sheedy.<br>
+      Lolainc • Texas • EIN 88-0596424
+    </p>
+  </div>
+</div>
+
+<div class="screen" id="pitch">
+  <div class="container">
+    <h1>Platform Pitch</h1>
+    <div class="panel align-center">
+      <h2 class="gold">LOLA DON YOLA CRAZY KENO</h2>
+      <p style="margin:10px 0;">Artist-owned numerology Keno with original music.</p>
+      <ul style="text-align:left; margin:10px 20px; line-height:1.5;">
+        <li>Members-only with secure PBKDF2 login</li>
+        <li>Chaldean + Pythagorean destiny numbers</li>
+        <li>KYC simulation + sweepstakes compliance</li>
+        <li>Music highlights on draw moments</li>
+        <li>WebGL video texture + CRAZY art background</li>
+        <li>Lolainc (Texas, EIN 88-0596424)</li>
+      </ul>
+      <button onclick="showScreen('landing')">Back</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const CHAL = {A:1,I:1,J:1,Q:1,Y:1,B:2,K:2,R:2,C:3,G:3,L:3,S:3,D:4,M:4,T:4,E:5,H:5,N:5,X:5,U:6,V:6,W:6,O:7,Z:7,F:8,P:8};
+const PYTH = {A:1,J:1,S:1,B:2,K:2,T:2,C:3,L:3,U:3,D:4,M:4,V:4,E:5,N:5,W:5,F:6,O:6,X:6,G:7,P:7,Y:7,H:8,Q:8,Z:8,I:9,R:9};
+
+let user = '', balance = 100, lifePath = 0, nameNum = 0;
+let destiny = new Set(), nameNums = new Set(), selected = new Set(), drawn = new Set();
+let isDrawing = false;
+let audioCtx = null;
+
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+function unlockAudio() {
+  if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  if (audioCtx.state === 'suspended') audioCtx.resume();
+}
+
+async function hash(pass, salt) {
+  const enc = new TextEncoder();
+  const km = await crypto.subtle.importKey('raw', enc.encode(pass), 'PBKDF2', false, ['deriveBits']);
+  const h = await crypto.subtle.deriveBits({name:'PBKDF2', salt, iterations:100000, hash:'SHA-256'}, km, 256);
+  return btoa(String.fromCharCode(...new Uint8Array(h)));
+}
+function salt() { return crypto.getRandomValues(new Uint8Array(16)); }
+function getAcc() { return JSON.parse(localStorage.getItem('crazyKeno') || '{}'); }
+function saveAcc(a) { localStorage.setItem('crazyKeno', JSON.stringify(a)); }
+
+async function login() {
+  const u = document.getElementById('user').value.trim();
+  const p = document.getElementById('pass').value;
+  const err = document.getElementById('loginErr');
+  if (!u || !p) { err.textContent = 'Username and password required'; return; }
+  const acc = getAcc();
+  try {
+    if (acc[u]) {
+      const s = Uint8Array.from(atob(acc[u].salt), c => c.charCodeAt(0));
+      const h = await hash(p, s);
+      if (h !== acc[u].hash) { err.textContent = 'Incorrect password'; return; }
+    } else {
+      const s = salt();
+      const h = await hash(p, s);
+      acc[u] = { salt: btoa(String.fromCharCode(...s)), hash: h, kyc: false, balance: 100 };
+      saveAcc(acc);
+    }
+    user = u;
+    balance = acc[u].balance || 100;
+    localStorage.setItem('crazySession', u);
+    document.getElementById('kycWelcome').textContent = 'Welcome, ' + u;
+    document.getElementById('setupWelcome').textContent = 'Welcome, ' + u;
+    document.getElementById('gameWelcome').textContent = 'Welcome, ' + u;
+    if (!acc[u].kyc) showScreen('kyc');
+    else showScreen('setup');
+  } catch(e) { err.textContent = 'Error'; }
+}
+
+function logout() {
+  user = '';
+  localStorage.removeItem('crazySession');
+  showScreen('landing');
+}
+
+function submitKYC() {
+  const name = document.getElementById('fullName').value.trim();
+  const age = document.getElementById('ageConfirm').value;
+  const err = document.getElementById('kycErr');
+  if (!name || age !== 'yes') { err.textContent = 'Name and 18+ confirmation required'; return; }
+  const acc = getAcc();
+  if (acc[user]) { acc[user].kyc = true; acc[user].name = name; saveAcc(acc); }
+  showScreen('setup');
+}
+
+function reduce(n) {
+  while (n > 9 && n !== 11 && n !== 22 && n !== 33) n = String(n).split('').reduce((a,b)=>a+parseInt(b),0);
+  return n;
+}
+function nameVal(name, sys) {
+  const map = sys === 'pythagorean' ? PYTH : CHAL;
+  let s = 0;
+  for (const c of name.toUpperCase().replace(/[^A-Z]/g,'')) s += map[c] || 0;
+  return reduce(s);
+}
+
+function calcDestiny() {
+  const name = document.getElementById('fullName')?.value || '';
+  const date = document.getElementById('dob')?.value;
+  if (!date) { alert('Birth date required'); return; }
+  const d = new Date(date);
+  let sum = d.getDate() + (d.getMonth()+1) + d.getFullYear();
+  const t = document.getElementById('birthTime').value;
+  if (t) { const [h,m] = t.split(':').map(Number); sum += h + m; }
+  lifePath = reduce(sum);
+  const sys = document.getElementById('mapping').value;
+  destiny.clear(); nameNums.clear();
+  [lifePath, reduce(d.getDate()), reduce(d.getMonth()+1)].forEach(c => {
+    let n = ((c-1)%80)+1; destiny.add(n); destiny.add(((n+lifePath-1)%80)+1);
+  });
+  if (name) {
+    const nv = nameVal(name, sys === 'both' ? 'chaldean' : sys);
+    nameNum = nv;
+    if (nv) [nv, reduce(nv*2)].forEach(c => {
+      let n = ((c-1)%80)+1; nameNums.add(n);
+    });
+  }
+  document.getElementById('lp').textContent = lifePath;
+  document.getElementById('nn').textContent = nameNum || '—';
+  document.getElementById('dn').textContent = [...destiny, ...nameNums].slice(0,8).join(', ');
+  document.getElementById('destinyOut').style.display = 'block';
+}
+
+function startGame() {
+  showScreen('game');
+  document.getElementById('balance').textContent = '$' + balance.toFixed(2);
+  buildGrid();
+}
+
+function buildGrid() {
+  const g = document.getElementById('grid');
+  g.innerHTML = '';
+  for (let i = 1; i <= 80; i++) {
+    const el = document.createElement('div');
+    el.className = 'num';
+    if (destiny.has(i)) el.classList.add('destiny');
+    if (nameNums.has(i)) el.classList.add('name');
+    el.textContent = i;
+    el.dataset.num = i;
+    el.onclick = () => toggle(i, el);
+    g.appendChild(el);
+  }
+}
+
+function toggle(n, el) {
+  if (isDrawing) return;
+  if (selected.has(n)) { selected.delete(n); el.classList.remove('selected'); }
+  else if (selected.size < 10) { selected.add(n); el.classList.add('selected'); }
+  document.getElementById('selCount').textContent = selected.size + ' / 10';
+  document.getElementById('drawBtn').disabled = selected.size === 0;
+}
+
+function quickPick() {
+  selected.clear();
+  document.querySelectorAll('.num').forEach(e => e.classList.remove('selected'));
+  const pool = Array.from({length:80},(_,i)=>i+1);
+  const c = 6 + Math.floor(Math.random()*3);
+  for (let i = 0; i < c; i++) {
+    const n = pool.splice(Math.floor(Math.random()*pool.length),1)[0];
+    selected.add(n);
+    document.querySelector(`[data-num="${n}"]`).classList.add('selected');
+  }
+  document.getElementById('selCount').textContent = selected.size + ' / 10';
+  document.getElementById('drawBtn').disabled = false;
+}
+
+function testAudio() {
+  unlockAudio();
+  const audio = document.getElementById('crazyAudio');
+  audio.currentTime = 27;
+  audio.volume = 1;
+  audio.play().then(() => {
+    alert('Hook is playing — “You got me going”');
+  }).catch(err => {
+    alert('Tap the page first, then try again. Browser blocked autoplay.');
+  });
+}
+
+async function playHook() {
+  unlockAudio();
+  const audio = document.getElementById('crazyAudio');
+  audio.pause();
+  audio.currentTime = 27;
+  audio.volume = 1;
+  try {
+    await audio.play();
+    document.getElementById('audioStatus').textContent = '♪ You got me going...';
+  } catch (err) {
+    document.getElementById('audioStatus').textContent = '♪ Tap anywhere then draw again';
+  }
+}
+
+async function draw() {
+  if (!selected.size || isDrawing) return;
+  isDrawing = true;
+  document.getElementById('drawBtn').disabled = true;
+  document.getElementById('result').textContent = 'Drawing...';
+  // Hook plays only on wins
+
+  document.querySelectorAll('.num').forEach(e => e.classList.remove('drawn','match'));
+  drawn.clear();
+  const pool = Array.from({length:80},(_,i)=>i+1);
+  const nums = [];
+  for (let i = 0; i < 20; i++) nums.push(pool.splice(Math.floor(Math.random()*pool.length),1)[0]);
+  for (const n of nums) {
+    await new Promise(r => setTimeout(r, 60));
+    drawn.add(n);
+    const el = document.querySelector(`[data-num="${n}"]`);
+    el.classList.add(selected.has(n) ? 'match' : 'drawn');
+  }
+  const matches = [...selected].filter(n => drawn.has(n)).length;
+  const destM = [...selected].filter(n => drawn.has(n) && (destiny.has(n)||nameNums.has(n))).length;
+  let payout = 0;
+  if (matches >= 5 || destM >= 3) payout = matches * 10 + destM * 25;
+  else if (matches >= 3) payout = matches;
+  balance += payout - 1;
+  document.getElementById('balance').textContent = '$' + balance.toFixed(2);
+  document.getElementById('destMatch').textContent = destM;
+  document.getElementById('payout').textContent = payout > 0 ? '$' + payout : '$0';
+  let msg = matches + ' matches';
+  if (destM >= 2) msg += ' • ' + destM + ' Destiny hits!';
+  if (payout > 0) msg += ' — WIN';
+  else msg += ' — Try again';
+  document.getElementById('result').textContent = msg;
+  document.getElementById('audioStatus').textContent = payout > 0 ? '♪ Crazy win energy' : 'Music ready';
+
+  setTimeout(() => {
+    const audio = document.getElementById('crazyAudio');
+    audio.pause();
+    audio.currentTime = 27;
+  }, 7000);
+
+  const acc = getAcc();
+  if (acc[user]) { acc[user].balance = balance; saveAcc(acc); }
+  isDrawing = false;
+  document.getElementById('drawBtn').disabled = false;
+}
+
+// Unlock audio on first interaction
+document.addEventListener('pointerdown', unlockAudio, { once: true });
+
+if (localStorage.getItem('crazySession')) {
+  user = localStorage.getItem('crazySession');
+  const acc = getAcc();
+  if (acc[user]) {
+    balance = acc[user].balance || 100;
+    document.getElementById('setupWelcome').textContent = 'Welcome, ' + user;
+    document.getElementById('gameWelcome').textContent = 'Welcome, ' + user;
+    if (acc[user].kyc) showScreen('setup');
+    else showScreen('kyc');
+  }
+}
+document.getElementById('pass').addEventListener('keypress', e => { if (e.key === 'Enter') login(); });
+</script>
+</body>
+</html>
